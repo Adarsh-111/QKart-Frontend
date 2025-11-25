@@ -1,21 +1,17 @@
+// src/index.js
 import React from "react";
 import ReactDOM from "react-dom";
 import "./index.css";
 import App from "./App";
-import { SnackbarProvider } from "notistack";
+import { BrowserRouter } from "react-router-dom";
 
-// TODO: CRIO_TASK_MODULE_REGISTER - Add Target container ID (refer public/index.html)
+const rootEl = document.getElementById("root");
+
 ReactDOM.render(
   <React.StrictMode>
-        <SnackbarProvider
-          maxSnack={1}
-          anchorOrigin={{
-            vertical: "bottom",
-            horizontal: "center",
-          }}
-          preventDuplicate
-        >
-          <App />
-        </SnackbarProvider>
-  </React.StrictMode>,document.getElementById("root")
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </React.StrictMode>,
+  rootEl
 );
