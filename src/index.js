@@ -1,17 +1,13 @@
 // src/index.js
 import React from "react";
 import ReactDOM from "react-dom";
-import "./index.css";
+import { SnackbarProvider } from "notistack";
 import App from "./App";
-import { BrowserRouter } from "react-router-dom";
-
-const rootEl = document.getElementById("root");
+import "./index.css";
 
 ReactDOM.render(
-  <React.StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  </React.StrictMode>,
-  rootEl
+  <SnackbarProvider>
+    <App />
+  </SnackbarProvider>,
+  document.getElementById("root")
 );

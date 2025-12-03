@@ -1,27 +1,61 @@
+/* src/components/Header.css */
+
 .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem;
-    height: 5vh;
-    box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.2);
+    width: 100%;
     background: #ffffff;
-}
-
-.username-text {
-    display: none;
-}
-
-.header-title {
+    box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  
+  /* Flex row that contains logo, search bar, and auth buttons */
+  .header-row {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+  }
+  
+  .logo {
+    font-weight: 700;
+    font-size: 1.5rem;
     cursor: pointer;
-}
-
-.explore-button {
-    color: #00a278 !important;
-}
-
-@media screen and (min-width: 768px) {
-    .username-text {
-        display: block;
+  }
+  
+  /* Desktop search bar slot in the center */
+  .search-desktop-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    margin: 0 2rem;
+  }
+  
+  /* The TextField that has className="search-desktop" */
+  .search-desktop {
+    width: 100%;
+    max-width: 500px;
+  }
+  
+  /* Hide desktop search on small screens (mobile view uses search-mobile) */
+  @media screen and (max-width: 768px) {
+    .search-desktop-wrapper {
+      display: none;
     }
-}
+  }
+  
+  .username-text {
+    display: none;
+  }
+  
+  @media screen and (min-width: 768px) {
+    .username-text {
+      display: block;
+    }
+  }
+  
+  .explore-button {
+    color: #00a278 !important;
+  }
+  

@@ -4,10 +4,9 @@ import { Button, Stack, Avatar } from "@mui/material";
 import { useHistory } from "react-router-dom";
 import "./Header.css";
 
-const Header = ({ hasHiddenAuthButtons }) => {
+const Header = ({ hasHiddenAuthButtons, children }) => {
   const history = useHistory();
 
-  // Buttons
   const goToExplore = () => history.push("/");
   const goToLogin = () => history.push("/login");
   const goToRegister = () => history.push("/register");
@@ -16,18 +15,15 @@ const Header = ({ hasHiddenAuthButtons }) => {
     localStorage.removeItem("token");
     localStorage.removeItem("username");
     localStorage.removeItem("balance");
-
-    // required by assignment → force reload so header rerenders
     window.location.reload();
   };
 
-  // Logged-in state
   const token = localStorage.getItem("token");
   const username = localStorage.getItem("username") || "";
   const balanceStr = localStorage.getItem("balance");
   const balance = balanceStr ? Number(balanceStr) : 0;
 
-  // ---------------- REGISTER / LOGIN page header ----------------
+  // Header used on Login/Register pages (no search bar)
   if (hasHiddenAuthButtons) {
     return (
       <header className="header">
@@ -37,7 +33,11 @@ const Header = ({ hasHiddenAuthButtons }) => {
           </div>
 
           <div style={{ marginLeft: "auto" }}>
-            <Button variant="text" onClick={goToExplore}>
+            <Button
+              className="explore-button"
+              variant="text"
+              onClick={goToExplore}
+            >
               Back to explore
             </Button>
           </div>
@@ -46,35 +46,40 @@ const Header = ({ hasHiddenAuthButtons }) => {
     );
   }
 
-  // ---------------- PRODUCTS page header ----------------
+  // Normal header (Products page etc.)
   return (
     <header className="header">
       <div className="header-row">
+        {/* QKart logo */}
         <div className="logo" onClick={goToExplore}>
           QKart
         </div>
 
+        {/* Search bar only when Header receives children (Products page) */}
+        {children && (
+          <div className="search-desktop-wrapper">
+            {children}
+          </div>
+        )}
+
+        {/* Auth / user info section on the right */}
         <div style={{ marginLeft: "auto" }}>
           {!token ? (
-            /* LOGGED OUT HEADER */
             <Stack direction="row" spacing={2} alignItems="center">
               <Button variant="text" onClick={goToLogin}>
                 LOGIN
               </Button>
-
               <Button variant="contained" onClick={goToRegister}>
                 REGISTER
               </Button>
             </Stack>
           ) : (
-            /* LOGGED IN HEADER */
             <Stack direction="row" spacing={2} alignItems="center">
               <Stack direction="row" spacing={1} alignItems="center">
                 <Avatar src="avatar.png" alt={username} />
-
                 <div style={{ display: "flex", flexDirection: "column" }}>
                   <strong>{username}</strong>
-                  <span style={{ fontSize: "0.85rem" }}>
+                  <span className="username-text">
                     Wallet balance: ₹{balance}
                   </span>
                 </div>
